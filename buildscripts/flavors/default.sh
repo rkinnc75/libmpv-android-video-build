@@ -50,6 +50,14 @@ cpuflags=
 	--pkg-config-flags=--static \
 	\
 	--disable-muxers \
+	--enable-muxer=mp4 \
+	--enable-muxer=mov \
+	--enable-muxer=matroska \
+	--enable-muxer=mpegts \
+	--enable-muxer=adts \
+	--enable-muxer=mp3 \
+	--enable-muxer=flac \
+	--enable-muxer=wav \
 	--enable-decoders \
 	--disable-encoders \
 	--enable-demuxers \
