@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'libmpv-*'
   pull_request:
   workflow_dispatch:
     inputs:
@@ -56,13 +58,19 @@ jobs:
           path: |
             ./buildscripts/*.jar
             ./buildscripts/artifacts/**
+      # Immutable-release model: main pushes build + upload workflow ARTIFACTS
+      # only. Publishing jars is deliberate — push a tag like libmpv-n6.0-r2
+      # and CI publishes the release for exactly that tag. The old rolling
+      # "vnext" release is retired (kept in place for historical consumers —
+      # do not delete it; the app's older pinned media-kit refs download from
+      # it) but is never republished automatically again.
       - name: Upload Release
         uses: softprops/action-gh-release@v1
-        if: github.ref == 'refs/heads/main'
+        if: startsWith(github.ref, 'refs/tags/libmpv-')
         with:
-          draft: true
+          draft: false
           prerelease: false
-          tag_name: "vnext"
+          tag_name: ${{ github.ref_name }}
           files: |
             buildscripts/*.zip
             buildscripts/artifacts/**
